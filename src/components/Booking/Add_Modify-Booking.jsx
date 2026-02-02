@@ -117,19 +117,47 @@ export default function AddModifyBooking() {
 
   return (
     <div style={{ width: "100%", position: "relative" }}>
-      {/* 🔹 Button absolutely positioned - doesn't affect table layout */}
+      {/* 🔹 Improved ADD BOOKING Button */}
       <div
         style={{
           position: "absolute",
           marginTop: "80px",
-          backgroundColor: "white",
+          marginLeft: "20px",
           zIndex: 10,
         }}
       >
-        <Button variant="contained" onClick={handleAddClick}>
-          <LuUserRoundPlus style={{ fontSize: "15px", color: "white" }} /> <div style={{fontSize: 10,
-    fontFamily:"Tahoma", marginLeft:"5px"}}>Add Booking</div>
-        </Button>
+        <button
+          onClick={handleAddClick}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "10px 20px",
+            backgroundColor: "#0b5ee3",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            fontSize: "13px",
+            fontFamily: "Tahoma, sans-serif",
+            fontWeight: "600",
+            cursor: "pointer",
+            boxShadow: "0 2px 6px rgba(11, 94, 227, 0.3)",
+            transition: "all 0.3s ease",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#0952cc";
+            e.currentTarget.style.boxShadow = "0 4px 12px rgba(11, 94, 227, 0.4)";
+            e.currentTarget.style.transform = "translateY(-2px)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "#0b5ee3";
+            e.currentTarget.style.boxShadow = "0 2px 6px rgba(11, 94, 227, 0.3)";
+            e.currentTarget.style.transform = "translateY(0)";
+          }}
+        >
+          <LuUserRoundPlus style={{ fontSize: "16px" }} />
+          <span>ADD BOOKING</span>
+        </button>
       </div>
 
       {/* 🔹 Table centered below */}

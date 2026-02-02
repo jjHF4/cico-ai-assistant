@@ -22,6 +22,8 @@ import { GoCreditCard } from "react-icons/go";
 import { LiaWrenchSolid } from "react-icons/lia";
 import { IoIosMenu } from "react-icons/io";
 import { HiOutlineInboxArrowDown } from "react-icons/hi2";
+import { logout } from "../auth/Auth";
+
 
 
 const FeedbackForm = ({ isOpen, onClose }) => {
@@ -355,7 +357,7 @@ const Nvbar = () => {
                   </ProfileDetails>
                 </DropdownTopSection>
                 <RecentLogin>Recently login with Super Admin</RecentLogin>
-                <SignOutButton onClick={() => {}}>Sign out</SignOutButton>
+                <SignOutButton onClick={logout}>Sign out</SignOutButton>
               </ProfileDropdown>
             )}
           </ProfileWrapper>
@@ -802,6 +804,16 @@ const Nvbar = () => {
                     <SubMenuLabel>Order management</SubMenuLabel>
                   </SubMenuLink>
                 </SubMenuItem>
+
+                <SubMenuItem>
+                  <SubMenuLink
+                    as={Link}
+                    to="/kitchen/chef"
+                    onClick={closeMobileSidebar}
+                  >
+                    <SubMenuLabel>Chef Order</SubMenuLabel>
+                  </SubMenuLink>
+                </SubMenuItem>
               </SubMenuContainer>
             )}
           </MenuItem>
@@ -946,6 +958,53 @@ const Nvbar = () => {
               )}
             </MenuLink>
           </MenuItem>
+
+          {/* Manage Hotels */}
+<MenuItem>
+  <MenuLink
+    onClick={() => toggleMenu("hotels")}
+    $hasSubmenu
+    $isExpanded={expandedMenus.hotels}
+    $isCollapsed={isSidebarCollapsed && !isMobile}
+    $isMobile={isMobile}
+    title={isSidebarCollapsed && !isMobile ? "hotels" : ""}
+  >
+    <MenuIcon
+      $isCollapsed={isSidebarCollapsed && !isMobile}
+      $isMobile={isMobile}
+    >
+      <SlSettings size={16} />
+    </MenuIcon>
+    {(!isSidebarCollapsed || isMobile) && (
+      <>
+        <MenuLabel>Manage Hotels</MenuLabel>
+        <ArrowIcon $isExpanded={expandedMenus.hotels}>
+          <MdExpandMore size={20} />
+        </ArrowIcon>
+      </>
+    )}
+  </MenuLink>
+
+ 
+  {expandedMenus.hotels && (!isSidebarCollapsed || isMobile) && (
+    <SubMenuContainer>
+
+      {/* Register Hotel */}
+      <SubMenuItem>
+        <SubMenuLink
+          as={Link}
+          to="/hotels/hotel-registration"
+          onClick={closeMobileSidebar}
+        >
+          <SubMenuLabel>Register Hotel</SubMenuLabel>
+        </SubMenuLink>
+      </SubMenuItem>
+
+    </SubMenuContainer>
+  )}
+</MenuItem>
+
+          
 
           {/* Technical Support */}
           <MenuItem>
